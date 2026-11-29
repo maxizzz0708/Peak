@@ -2,15 +2,15 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#E6E7EA">
 <title>Peak</title>
 <meta name="apple-mobile-web-app-title" content="Peak">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%23F5F1EA%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22104%22%20width%3D%2222%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23C9CACE%22/%3E%3Crect%20x%3D%2269%22%20y%3D%2288%22%20width%3D%2222%22%20height%3D%2256%22%20rx%3D%226%22%20fill%3D%22%23C9CACE%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2272%22%20width%3D%2222%22%20height%3D%2272%22%20rx%3D%226%22%20fill%3D%22%23111214%22/%3E%3Crect%20x%3D%22127%22%20y%3D%2296%22%20width%3D%2214%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%23C9CACE%22/%3E%3Cpath%20d%3D%22M86%2058l6-22%2012%2012%2012-12%206%2022z%22%20fill%3D%22%23F5A524%22/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%23111214%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22104%22%20width%3D%2222%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.42%22/%3E%3Crect%20x%3D%2269%22%20y%3D%2288%22%20width%3D%2222%22%20height%3D%2256%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.42%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2272%22%20width%3D%2222%22%20height%3D%2272%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22127%22%20y%3D%2296%22%20width%3D%2214%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.42%22/%3E%3Cg%20transform%3D%22translate%281%20-8%29%20rotate%2816%20109%2067%29%22%3E%3Cpath%20d%3D%22M95%2067l3.5-21%2010.5%2010%2010.5-10%203.5%2021z%22%20fill%3D%22%23F5A524%22%20stroke%3D%22%23F5A524%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%2285%22%20r%3D%222.6%22%20fill%3D%22%23111214%22/%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%2285%22%20r%3D%222.6%22%20fill%3D%22%23111214%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -29,9 +29,10 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%}
+html{touch-action:manipulation;background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body);
   padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow-x:clip}
+*{touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input{font:inherit;color:inherit}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1366,6 +1367,7 @@ $('copyBtn').addEventListener('click',async()=>{
 });
 
 resetForm();renderAll(true);
+document.addEventListener('gesturestart',e=>e.preventDefault());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {let t=(location.hash||'').slice(1);if(!t){try{t=localStorage.getItem('tutorTab')||''}catch(_){}}go(t||'home',true)}
 $('modeSeg').style.setProperty('--i',1);$('modeSeg').querySelector('button').setAttribute('aria-checked','false');$('modeSeg').querySelectorAll('button')[1].setAttribute('aria-checked','true');
