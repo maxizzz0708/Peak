@@ -559,7 +559,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .toast button{height:44px;padding:0 10px;font-weight:600;color:var(--accent)}
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (hover:hover){.cal-nav button:hover,.ghost:hover,.wnav button:hover{background:#E9EAED}.row:hover{background:#ECEDF0}}
+@media (hover:hover){.cal-nav button:hover,.ghost:hover,.wnav button:hover{filter:brightness(.95)}.row:hover{background:#ECEDF0}}
 @media (prefers-reduced-motion:no-preference){
   .in-1{animation:rise .3s ease-out both}.in-2{animation:rise .3s ease-out .1s both}.in-3{animation:rise .3s ease-out .2s both}.in-4{animation:rise .3s ease-out .3s both}
   @keyframes rise{from{opacity:0;filter:blur(4px);translate:0 12px}}
@@ -1096,14 +1096,14 @@ function gridHTML(y,mo,extra){const KING=longestDays();
   const n=new Date(y,mo+1,0).getDate(),lead=new Date(y,mo,1).getDay();
   const has=new Set(state.entries.map(e=>e.date));const N='<svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>',FIRST=state.entries.reduce((m,e)=>e.date<m?e.date:m,T);const X='<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',P='<svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
   const padC=s=>{const c=extra(s);return c.includes('in')?'cd pad in':''};
-  let h='';{const P0=[];for(let i=lead;i>0;i--){const s=iso(new Date(y,mo,1-i));P0.push(padC(s))}const f=P0.findIndex(Boolean);P0.forEach((c,i)=>h+=c?`<span class="${c}${i===f?' fadeL':''}" aria-hidden="true"></span>`:'<span></span>')}
+  let h='';{const P0=[];for(let i=lead;i>0;i--){const s=iso(new Date(y,mo,1-i));P0.push(padC(s))}const fc=extra(iso(new Date(y,mo,1)));if(!(fc.includes('in')&&!fc.includes('s')))P0.fill('');const f=P0.findIndex(Boolean);P0.forEach((c,i)=>h+=c?`<span class="${c}${i===f?' fadeL':''}" aria-hidden="true"></span>`:'<span></span>')}
   for(let d=1;d<=n;d++){const s=y+'-'+pad(mo+1)+'-'+pad(d),c=['cd'];
     if(has.has(s))c.push('has');if(s===T)c.push('today');if(HOL[s])c.push('hol');
     const mk=has.has(s)?(isWkend(s)?'<span class="mk p"><i>'+P+'</i></span>':'<span class="mk x"><i>'+X+'</i></span>'):(state.extra&&state.extra[s])?'<span class="mk p plan"><i>'+P+'</i></span>':OFF(s)?'<span class="mk o"><i>'+N+'</i></span>':HOL[s]?'<span class="mk z">Zzz</span>':(!isWkend(s)&&s<T&&s>=FIRST)?'<span class="mk n"><i>'+N+'</i></span>':'<span class="mk"></span>';
     c.push(...extra(s));
     const king=KING.has(s);if(king)c.push('king');
     h+=`<button class="${c.join(' ')}" data-d="${s}" aria-label="${mo+1}月${d}日${king?'，本月上課最久':''}${has.has(s)?(isWkend(s)?'，週末加課':'，有上課'):''}${HOL[s]?'，'+HOL[s]:''}${EXAM[s]?'，'+EXAM[s]:''}"><b>${d}</b>${mk}${king?CROWN:''}${EXAM[s]?(EXAM[s].startsWith('小考')?EXAMI.replace('class="exam"','class="exam quiz"'):EXAMI):''}</button>`}
-  {const tail=(7-(lead+n)%7)%7,P1=[];for(let i=1;i<=tail;i++)P1.push(padC(iso(new Date(y,mo,n+i))));const l=P1.map(Boolean).lastIndexOf(true);P1.forEach((c,i)=>h+=c?`<span class="${c}${i===l?' fadeR':''}" aria-hidden="true"></span>`:'<span></span>')}
+  {const tail=(7-(lead+n)%7)%7,P1=[];for(let i=1;i<=tail;i++)P1.push(padC(iso(new Date(y,mo,n+i))));const lc=extra(iso(new Date(y,mo,n)));if(!(lc.includes('in')&&!lc.includes('e')))P1.fill('');const l=P1.map(Boolean).lastIndexOf(true);P1.forEach((c,i)=>h+=c?`<span class="${c}${i===l?' fadeR':''}" aria-hidden="true"></span>`:'<span></span>')}
   return h;
 }
 function renderCal(){
@@ -1799,5 +1799,5 @@ $('flist').addEventListener('click',async ev=>{const a=ev.target.closest('.fi a'
 hydrate();
 }
 </script>
-</body>
+<style>.topfade{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 30px);z-index:12;pointer-events:none;opacity:0;transition:opacity .25s ease;background:linear-gradient(var(--bg) env(safe-area-inset-top),color-mix(in srgb,var(--bg) 70%,transparent) calc(env(safe-area-inset-top) + 10px),transparent);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.topfade.on{opacity:1}</style><div class="topfade" aria-hidden="true"></div><script>(()=>{const t=document.querySelector('.topfade');let r=0;const u=()=>{r=0;t.classList.toggle('on',scrollY>8)};addEventListener('scroll',()=>{if(!r){r=1;requestAnimationFrame(u)}},{passive:true});u()})();</script></body>
 </html>
